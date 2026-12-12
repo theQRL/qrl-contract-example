@@ -1,5 +1,5 @@
 {
-  "name": "zond-contract-example",
+  "name": "qrl-contract-example",
   "version": "0.1.0",
   "description": "",
   "main": "index.js",
@@ -9,7 +9,10 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@theqrl/web3": "^0.3.0",
-    "@theqrl/hypc": "^0.0.2"
+    "@theqrl/hypc": "^0.4.0",
+    "@theqrl/web3": "^6.0.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   }
 }

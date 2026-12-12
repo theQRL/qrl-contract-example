@@ -8,21 +8,20 @@ if(config.contract_address == "contract_address_here") {
     process.exit(1)
 }
 
-const accAddress = "Z2073a9893a8a2c065bf8d0269c577390639ecefa"
+const accAddress = "QeC598BB467926a482f68ca6D1a640A90582d3964d310235C82656E37b365905d445C240Dd3c14A77Bff988e57443B1237740F381b72aa14C5FB65a3C2515080C"
 
 const checkMyTokenBalance = async () => {
     console.log('Attempting to check MyToken balance for account:', accAddress)
 
     const output = contractCompiler.GetCompilerOutput()
     const contractABI = output.contracts['MyToken.hyp']['MyToken'].abi
-    const contract = new web3.zond.Contract(contractABI, config.contract_address)
-    contract.methods.balanceOf(accAddress).call().then((result, error)=>{
-        if(error) {
-            console.log(error)
-        } else {
-            console.log("Balance: " + result)
-        }
-    })
+    const contract = new web3.qrl.Contract(contractABI, config.contract_address)
+    try {
+        const result = await contract.methods.balanceOf(accAddress).call()
+        console.log("Balance: " + result)
+    } catch (error) {
+        console.log(error)
+    }
 }
 
 checkMyTokenBalance()
